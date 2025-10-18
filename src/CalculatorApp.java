@@ -14,18 +14,23 @@ public class CalculatorApp extends JFrame implements ActionListener, KeyListener
     private boolean equalsPressed = false;
 
     public CalculatorApp() {
-        setTitle("Java Swing Calculator");
+        setTitle("Colorful Java Swing Calculator");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
         setLayout(new BorderLayout());
+        getContentPane().setBackground(new Color(248, 249, 250)); // Light gray background
         
         // Create display
         display = new JTextField("0");
-        display.setFont(new Font("Arial", Font.BOLD, 24));
+        display.setFont(new Font("Arial", Font.BOLD, 28));
         display.setHorizontalAlignment(JTextField.RIGHT);
         display.setEditable(false);
-        display.setBackground(Color.WHITE);
-        display.setBorder(BorderFactory.createLoweredBevelBorder());
+        display.setBackground(new Color(240, 248, 255)); // Light blue background
+        display.setForeground(Color.BLACK); // Dark black text
+        display.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createRaisedBevelBorder(),
+            BorderFactory.createEmptyBorder(10, 15, 10, 15)
+        ));
         add(display, BorderLayout.NORTH);
         
         // Create button panel
@@ -34,35 +39,53 @@ public class CalculatorApp extends JFrame implements ActionListener, KeyListener
         
         // Button configuration: [text, background color, foreground color]
         String[][] buttons = {
-            {"C", "FF6B6B", "FFFFFF"},    // Clear - Red
-            {"←", "FF6B6B", "FFFFFF"},    // Backspace - Red
-            {"%", "4ECDC4", "FFFFFF"},    // Percentage - Teal
-            {"÷", "4ECDC4", "FFFFFF"},    // Division - Teal
-            {"7", "95A5A6", "FFFFFF"},    // 7 - Gray
-            {"8", "95A5A6", "FFFFFF"},    // 8 - Gray
-            {"9", "95A5A6", "FFFFFF"},    // 9 - Gray
-            {"×", "4ECDC4", "FFFFFF"},    // Multiplication - Teal
-            {"4", "95A5A6", "FFFFFF"},    // 4 - Gray
-            {"5", "95A5A6", "FFFFFF"},    // 5 - Gray
-            {"6", "95A5A6", "FFFFFF"},    // 6 - Gray
-            {"-", "4ECDC4", "FFFFFF"},    // Subtraction - Teal
-            {"1", "95A5A6", "FFFFFF"},    // 1 - Gray
-            {"2", "95A5A6", "FFFFFF"},    // 2 - Gray
-            {"3", "95A5A6", "FFFFFF"},    // 3 - Gray
-            {"+", "4ECDC4", "FFFFFF"},    // Addition - Teal
-            {"±", "95A5A6", "FFFFFF"},    // Plus/Minus - Gray
-            {"0", "95A5A6", "FFFFFF"},    // 0 - Gray
-            {".", "95A5A6", "FFFFFF"},    // Decimal - Gray
-            {"=", "FF6B6B", "FFFFFF"}     // Equals - Red
+            {"C", "FF4757", "000000"},    // Clear - Bright Red background, Black text
+            {"←", "FF6B35", "000000"},    // Backspace - Orange Red background, Black text
+            {"%", "2ED573", "000000"},    // Percentage - Bright Green background, Black text
+            {"÷", "1E90FF", "000000"},    // Division - Dodger Blue background, Black text
+            {"7", "FFA502", "000000"},    // 7 - Orange background, Black text
+            {"8", "FF6348", "000000"},    // 8 - Tomato background, Black text
+            {"9", "FF3838", "000000"},    // 9 - Red background, Black text
+            {"×", "3742FA", "000000"},    // Multiplication - Blue background, Black text
+            {"4", "2ED573", "000000"},    // 4 - Green background, Black text
+            {"5", "7BED9F", "000000"},    // 5 - Light Green background, Black text
+            {"6", "70A1FF", "000000"},    // 6 - Light Blue background, Black text
+            {"-", "FF6B6B", "000000"},    // Subtraction - Pink background, Black text
+            {"1", "FF9FF3", "000000"},    // 1 - Pink background, Black text
+            {"2", "54A0FF", "000000"},    // 2 - Blue background, Black text
+            {"3", "5F27CD", "000000"},    // 3 - Purple background, Black text
+            {"+", "00D2D3", "000000"},    // Addition - Cyan background, Black text
+            {"±", "FF9F43", "000000"},    // Plus/Minus - Yellow Orange background, Black text
+            {"0", "FF6348", "000000"},    // 0 - Tomato background, Black text
+            {".", "A4B0BE", "000000"},    // Decimal - Light Gray background, Black text
+            {"=", "FF3838", "000000"}     // Equals - Bright Red background, Black text
         };
         
         for (String[] buttonInfo : buttons) {
             JButton button = new JButton(buttonInfo[0]);
-            button.setFont(new Font("Arial", Font.BOLD, 18));
+            button.setFont(new Font("Arial", Font.BOLD, 20));
             button.setBackground(Color.decode("#" + buttonInfo[1]));
             button.setForeground(Color.decode("#" + buttonInfo[2]));
             button.setFocusPainted(false);
             button.setBorder(BorderFactory.createRaisedBevelBorder());
+            
+            // Add hover effects
+            Color originalColor = button.getBackground();
+            button.addMouseListener(new java.awt.event.MouseAdapter() {
+                public void mouseEntered(java.awt.event.MouseEvent evt) {
+                    button.setBackground(originalColor.brighter());
+                }
+                public void mouseExited(java.awt.event.MouseEvent evt) {
+                    button.setBackground(originalColor);
+                }
+                public void mousePressed(java.awt.event.MouseEvent evt) {
+                    button.setBackground(originalColor.darker());
+                }
+                public void mouseReleased(java.awt.event.MouseEvent evt) {
+                    button.setBackground(originalColor);
+                }
+            });
+            
             button.addActionListener(this);
             buttonPanel.add(button);
         }
@@ -298,12 +321,6 @@ public class CalculatorApp extends JFrame implements ActionListener, KeyListener
     
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            try {
-                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeel());
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            
             new CalculatorApp().setVisible(true);
         });
     }
